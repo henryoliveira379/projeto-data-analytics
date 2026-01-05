@@ -1,46 +1,59 @@
-# DataFlow Architect v1.0 🏗️
+# 🏛️ DataFlow Architect v1.0
 
-Este projeto é uma demonstração técnica de uma aplicação de gerenciamento de ativos com foco em arquitetura resiliente, persistência local e interface reativa. Desenvolvido para ilustrar boas práticas em engenharia de dados e desenvolvimento full-stack com Python.
+> **Status do Projeto:** Concluído ✅
 
-## 🚀 Funcionalidades
-
-- **Dashboard Interativo**: Interface moderna construída com Streamlit para entrada e visualização de dados.
-- **Persistência Robusta**: Utilização de SQLite com gerenciamento de transações seguro.
-- **Arquitetura Single-File**: Design simplificado para facilidade de deployment e execução (`main.py`).
-- **Gestão de Estado**: Uso de `st.session_state` para manter a integridade da conexão e dados durante o ciclo de vida da aplicação.
-
-## 🛠️ Stack Tecnológico
-
-- **Linguagem**: Python 3.14.2
-- **Frontend/Framework**: Streamlit
-- **Banco de Dados**: SQLite3 (Nativo)
-- **Manipulação de Dados**: Pandas
-
-## 📋 Pré-requisitos
-
-Certifique-se de ter o Python instalado. As dependências necessárias são:
-
-```bash
-pip install streamlit pandas
-```
-
-## 🏃‍♂️ Como Executar
-
-1. Clone este repositório ou baixe o arquivo `main.py`.
-2. Navegue até o diretório do projeto no seu terminal.
-3. Execute o comando:
-
-```bash
-streamlit run main.py
-```
-
-O navegador abrirá automaticamente com o dashboard pronto para uso. O banco de dados `dataflow_architect.db` será criado automaticamente no mesmo diretório na primeira execução.
-
-## 💡 Decisões de Arquitetura
-
-- **Caminhos Absolutos**: Utilização de `os.path.abspath` para garantir que a persistência ocorra no local correto, independente do contexto de execução do shell.
-- **Session State**: Implementação crítica para contornar o comportamento stateless padrão do Streamlit, garantindo que a referência ao banco de dados seja mantida.
-- **Tratamento de Erros**: Blocos `try-except` na camada de acesso a dados para garantir a estabilidade da aplicação mesmo em falhas de I/O.
+O **DataFlow Architect** é um sistema de gerenciamento e análise de ativos desenvolvido para demonstrar a integração entre interfaces reativas e persistência de dados SQL. O projeto foca em resolver desafios comuns de desenvolvimento, como gestão de estado e resiliência de diretórios.
 
 ---
-*Desenvolvido como parte de um portfólio de Engenharia de Software focado em Arquitetura de Dados.*
+
+## 🚀 Funcionalidades Principais
+
+* **Dashboard Executivo**: Interface moderna construída com Streamlit para entrada e análise de dados.
+* **Persistência SQL**: Engine de banco de dados SQLite integrada para armazenamento permanente.
+* **Arquitetura Resiliente**: Código estruturado para evitar conflitos de diretórios sincronizados (como OneDrive).
+* **Tratamento de Dados**: Processamento em tempo real com Pandas para exibição em tabelas dinâmicas.
+
+---
+
+## 🛠️ Stack Tecnológica
+
+| Componente | Tecnologia |
+| :--- | :--- |
+| **Linguagem** | Python 3.14.2 |
+| **Frontend** | Streamlit |
+| **Backend** | SQLite3 |
+| **Análise** | Pandas |
+| **IDE** | Trae (AI-Native) |
+
+---
+
+## 📥 Instalação e Execução
+
+Para rodar este projeto localmente, siga os passos abaixo:
+
+1. **Clone o repositório:**
+   ```bash
+   git clone [https://github.com/henryoliveira379/projeto-data-analytics.git](https://github.com/henryoliveira379/projeto-data-analytics.git)
+
+2. **Acesse a pasta do projeto:**
+   cd projeto-data-analytics
+
+3. **Instale as dependências necessárias:**
+   python -m pip install streamlit pandas
+
+4. **Inicie a aplicação:**
+   python -m streamlit run main.py
+
+## 🧠 Engenharia e Soluções
+• Este projeto foi um campo de testes para soluções de engenharia de software, incluindo:
+
+## Singleton Pattern:
+• Garantia de que a conexão com o banco de dados seja única durante a sessão do usuário.
+
+## Absolute Path Management:
+• Uso da biblioteca os para mapear diretórios e evitar erros de ModuleNotFoundError.
+
+## 👤 Autor
+Desenvolvido por Henrique Oliveira. Conecte-se comigo para trocarmos experiências sobre dados e desenvolvimento!
+
+Session State Handling: Persistência de objetos na memória do navegador para evitar o erro NameError em reloads.
